@@ -79,6 +79,8 @@ npx wrangler deploy
 ├── index.css             # Landing styles — rust (#D97757) on #1F1E1B; Fraunces / Inter / JetBrains Mono
 ├── style.css             # Global reset shared by all pages (box-sizing only)
 ├── 404.html              # Error page
+├── fonts/                # Self-hosted fonts: fonts.css (@font-face) + .woff2 + OFL.txt
+├── _headers              # CSP and security headers
 ├── pix-qr.jpg            # PIX payment QR image (used by /doacoes/)
 ├── doacoes/              # Donations: index.html + style.css + script.js (PIX modal, copy-to-clipboard)
 ├── pu2xik/               # PU2XIK profile (+ style.css) — shared amber design system
@@ -99,6 +101,8 @@ This portal is **per‑operator themed** — each profile carries its own palett
 | `/pu2xik/` | `#0d0c0a` | `#c08030` (amber) | Cormorant Garamond + JetBrains Mono |
 | `/pu5oef/` | `#060810` | `#00E5FF` (cyan) | Cormorant Garamond + JetBrains Mono |
 | `/pv2kgb/` | `#06080F` | `#4F9EFF` (blue) | Fraunces + Inter + JetBrains Mono |
+
+All fonts are **self‑hosted** in `/fonts/` (`fonts.css` + latin‑subset variable `.woff2`, SIL OFL in `fonts/OFL.txt`); every page imports `/fonts/fonts.css` and nothing is loaded from Google. The CSP in `_headers` therefore has `font-src 'self'`, and `frame-src https://logbook.qrz.com` lets the QRZ logbook iframes load. A new operator page should use the same `@import url('/fonts/fonts.css');`.
 
 Only **`/pu2xik/`** follows the [shared ecosystem design system](https://github.com/lucafchala/lucafchala.com#design-system) (amber on near‑black, Cormorant + JetBrains Mono) — see the hub for its canonical tokens. The new‑operator template (`pu2xyz`) exposes `--accent` so each operator can pick their own color.
 
