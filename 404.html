@@ -87,15 +87,17 @@
             transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
 
+        /* Mesmo tom do botão da página inicial: branco sobre o --accent
+           dava 3,1:1. */
         .btn-primary {
-            background: var(--accent);
+            background: #B4532F;
             color: #fff;
-            border: 1px solid var(--accent);
+            border: 1px solid #B4532F;
         }
 
         .btn-primary:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
+            background: #A84E2E;
+            border-color: #A84E2E;
         }
 
         .btn-ghost {

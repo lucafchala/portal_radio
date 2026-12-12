@@ -10,7 +10,7 @@
     --border-strong: #4A4842;
     --text: #F0EBE0;
     --muted: #A09B91;
-    --muted-2: #7A7670;
+    --muted-2: #A09B91; /* era #7A7670: 3,3:1 sobre --surface; agora 5,3:1 */
     --accent: #D97757;
     --accent-hover: #C96442;
     --accent-soft: rgba(217, 119, 87, 0.12);
@@ -141,7 +141,10 @@ h1, h2, h3 { color: var(--text); margin: 0; }
 
 .hero h1 {
     font-family: "Fraunces", Georgia, serif;
-    font-size: clamp(46px, 7.5vw, 80px);
+    /* 20 caracteres sem espaço: abaixo de ~620 px o piso antigo (46 px)
+       estourava a tela e criava rolagem lateral no celular. */
+    font-size: clamp(32px, 9vw, 80px);
+    overflow-wrap: anywhere;
     font-weight: 300;
     line-height: 1.02;
     letter-spacing: -0.025em;
@@ -178,7 +181,9 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--accent);
+    /* Branco sobre o --accent dava 3,1:1 (abaixo do AA, 4,5:1). Este tom
+       mais fechado do mesmo terracota dá 5,0:1; o hover, 5,5:1. */
+    background: #B4532F;
     color: #fff;
     padding: 12px 24px;
     font-size: 14px;
@@ -189,7 +194,7 @@ h1, h2, h3 { color: var(--text); margin: 0; }
 }
 
 .btn-primary:hover {
-    background: var(--accent-hover);
+    background: #A84E2E;
     text-decoration: none;
 }
 
@@ -418,4 +423,11 @@ footer a:hover {
     .panel { padding: 24px; }
     .hero-actions { width: 100%; }
     .btn-primary, .btn-secondary { flex: 1; justify-content: center; }
+}
+
+/* Celular estreito: a marca repete o título logo abaixo e espremia o menu
+   (o "m" encostava em "Operadores"). Fica só a bolinha da marca. */
+@media (max-width: 420px) {
+    .topbar-brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .topbar-nav { gap: 16px; }
 }
