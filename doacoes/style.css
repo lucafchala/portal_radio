@@ -185,7 +185,7 @@ a:hover { text-decoration: none; }
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--accent);
+    color: #E8927A; /* o --accent sobre o fundo do ícone dava 4,0:1 */
     font-family: "JetBrains Mono", monospace;
     font-size: 13px;
     font-weight: 500;

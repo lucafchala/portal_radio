@@ -10,7 +10,7 @@
     --border-accent:  rgba(79, 158, 255, 0.28);
     --text:           #E8EEF8;
     --muted:          #7A8AAC;
-    --muted-2:        #48566E;
+    --muted-2:        #8A96AD; /* era #48566E: até 2,1:1; agora ≥5,3:1 (AA) */
     --accent:         #4F9EFF;
     --accent-bright:  #7BB5FF;
     --accent-hover:   #65ABFF;

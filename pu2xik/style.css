@@ -3,7 +3,7 @@
     --bg: #0d0c0a;
     --border: #252220;
     --text: #e6e1d6;
-    --muted: #6a6358;
+    --muted: #8f877a; /* era #6a6358: 3,1:1; agora 5,3:1 (AA) */
     --accent: #c08030;
     --accent-dim: #6a4818;
     --panel: #141210;
@@ -197,7 +197,7 @@ footer {
 .logbook-top a {
     color: var(--accent);
     font-size: 10px;
-    opacity: 0.8;
+    opacity: 1; /* a 0,8 o âmbar caía para 4,0:1 */
     transition: opacity 0.15s;
 }
 

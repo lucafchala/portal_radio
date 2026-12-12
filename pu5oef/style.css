@@ -8,7 +8,7 @@
     --border:       #1E2338;
     --border-glow:  #2A3260;
     --text:         #E8EDF8;
-    --muted:        #5A6280;
+    --muted:        #939CBB; /* era #5A6280: até 2,7:1; agora ≥5,9:1 (AA) */
     --muted-2:      #3A4060;
     --accent:       #00E5FF;
     --accent-dim:   #007A99;
@@ -419,7 +419,7 @@ footer {
     font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted-2);
+    color: var(--muted);
 }
 
 /* ── Animations ── */
