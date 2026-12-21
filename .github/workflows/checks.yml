@@ -2,6 +2,9 @@ name: checks
 on:
   push:
   pull_request:
+  # Monthly too, so an expiring security.txt fails CI before scanners notice.
+  schedule:
+    - cron: '47 7 1 * *'
 
 jobs:
   checks:
@@ -25,3 +28,15 @@ jobs:
 
       - name: Security headers file present
         run: test -f _headers
+
+      # RFC 9116: Expires is required, and should be less than a year out. Same
+      # check as lucafchala.com; the monthly run turns "renew before it lapses"
+      # into a red CI run.
+      - name: security.txt Expires between 30 days and 1 year from now
+        run: |
+          exp=$(sed -n 's/^Expires: *//p' .well-known/security.txt)
+          [ -n "$exp" ] || { echo "security.txt has no Expires"; exit 1; }
+          left=$(( ( $(date -d "$exp" +%s) - $(date +%s) ) / 86400 ))
+          echo "Expires $exp ($left days left)"
+          [ "$left" -ge 30 ] || { echo "Renew .well-known/security.txt here, in lucafchala.com, proof and status (same Expires)"; exit 1; }
+          [ "$left" -le 366 ] || { echo "Expires is more than a year out (RFC 9116 recommends less)"; exit 1; }
