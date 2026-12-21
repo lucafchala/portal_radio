@@ -67,6 +67,8 @@ body::after {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--text); text-decoration: none; }
+/* Link no meio de texto: só a cor não basta para quem não a distingue. */
+.aprs-fonte a { text-decoration: underline; }
 
 /* ── Topbar (não existe no HTML, hero serve de header) ── */
 
