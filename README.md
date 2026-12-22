@@ -35,7 +35,7 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 | `/pu5oef/` | **Edivaldo Filho — PU5OEF** | **Live APRS** (Worker + Leaflet map), history, gear, logbook; cyan theme |
 | `/pv2kgb/` | **Gustavo — PV2KGB** | Station photo, gear, bands & modes, links; blue theme |
 | `/pu2xyz/` | **Template** | Heavily‑commented example to copy for a new operator (`[ALTERE AQUI]` markers) |
-| `/doacoes/` | **Donations** | PIX modal: account holder, QR image (`/pix-qr.jpg`), copyable random key |
+| `/doacoes/` | **Donations** | PIX modal: account holder, QR image (`/pix-qr.jpg`), copyable random key. The button says "Copiado!" only when the copy worked; otherwise the key is left selected. Works from the keyboard (Enter opens, Esc closes) |
 | `/404.html` | Not found | Styled error card linking back to the portal and registered callsigns |
 
 ---
