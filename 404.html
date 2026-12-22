@@ -122,6 +122,14 @@
             color: var(--muted-2);
         }
 
+        .error-op {
+            display: inline-block;
+            padding: 5px 2px;
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         .error-hint strong {
             color: var(--muted);
             font-weight: 500;
@@ -133,6 +141,11 @@
             }
             .error-code {
                 font-size: 64px;
+            }
+            /* Lado a lado não cabem: "Ver todos os operadores" quebrava em duas linhas. */
+            .btn {
+                flex: 1 1 100%;
+                justify-content: center;
             }
         }
     </style>
@@ -155,7 +168,7 @@
         <span style="font-size:13px;color:var(--muted-2)">Página não encontrada</span>
     </nav>
 
-    <div class="error-wrap">
+    <main class="error-wrap">
         <div class="error-card">
             <div class="error-code">404</div>
             <h1 class="error-title">Operador não encontrado</h1>
@@ -179,13 +192,12 @@
 
             <p class="error-hint">
                 <strong>Operadores cadastrados:</strong>
-                <a href="/pu2xik/" style="color:var(--accent);text-decoration:none">PU2XIK</a>,
-                <a href="/pu2xyz/" style="color:var(--accent);text-decoration:none">PU2XYZ</a>,
-                <a href="/pu5oef/" style="color:var(--accent);text-decoration:none">PU5OEF</a>,
-                <a href="/pv2kgb/" style="color:var(--accent);text-decoration:none">PV2KGB</a>
+                <a href="/pu2xik/" class="error-op">PU2XIK</a>,
+                <a href="/pu5oef/" class="error-op">PU5OEF</a>,
+                <a href="/pv2kgb/" class="error-op">PV2KGB</a>
             </p>
         </div>
-    </div>
+    </main>
 
 </div>
 
