@@ -8,3 +8,20 @@
 body {
     margin: 0;
 }
+
+/* Foco do teclado: na cor da página, porque o anel azul padrão some no pv2kgb. */
+:focus-visible {
+    outline: 2px solid var(--accent, currentColor);
+    outline-offset: 3px;
+}
+
+/* Quem pede menos movimento no sistema não vê as entradas nem os pontos pulsando.
+   0.01ms, e não "none": com "both", as animações precisam terminar para o
+   conteúdo ficar visível. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
