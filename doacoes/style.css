@@ -90,6 +90,8 @@ a:hover { text-decoration: none; }
 .brand-text em { color: var(--accent); font-style: normal; }
 
 .back-link {
+    padding: 10px 0;
+    margin: -10px 0;
     font-size: 13.5px;
     color: var(--muted);
     transition: color 0.15s;
@@ -208,7 +210,7 @@ a:hover { text-decoration: none; }
 }
 
 .method-arrow {
-    color: var(--border-strong);
+    color: var(--muted);
     font-size: 16px;
     transition: color 0.2s, transform 0.2s;
 }
@@ -236,10 +238,11 @@ footer {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     display: flex;
-    align-items: center;
-    justify-content: center;
     z-index: 100;
     padding: 20px;
+    /* Celular deitado: a caixa é mais alta que a tela, e sem rolar não dava para
+       chegar nos botões. O centro vem do margin:auto da caixa, que não corta o topo. */
+    overflow-y: auto;
     animation: fadeIn 0.2s ease-out both;
 }
 
@@ -254,6 +257,7 @@ footer {
     padding: 32px;
     max-width: 420px;
     width: 100%;
+    margin: auto;
     border-radius: 20px;
     text-align: center;
     animation: pop 0.25s cubic-bezier(0.16,1,0.3,1) both;
@@ -334,15 +338,16 @@ footer {
     border-radius: 999px;
 }
 
+/* Mesmo tom do botão da página inicial: branco sobre o --accent dava 3,1:1. */
 .copy-btn {
-    background: var(--accent);
-    border: 1px solid var(--accent);
+    background: #B4532F;
+    border: 1px solid #B4532F;
     color: #fff;
 }
 
 .copy-btn:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+    background: #A84E2E;
+    border-color: #A84E2E;
 }
 
 .close-btn {
@@ -369,5 +374,7 @@ footer {
     .method-card { padding: 18px 20px; gap: 14px; }
     .method-icon { width: 38px; height: 38px; font-size: 12px; }
     .modal-box { padding: 24px; border-radius: 16px; }
+    .modal-box h2 { font-size: 24px; }
+    .copy-btn, .close-btn { padding: 12px 10px; }
     .modal-box img { width: 180px; height: 180px; }
 }
