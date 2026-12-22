@@ -26,6 +26,7 @@ html {
 body {
     min-height: 100vh;
     max-width: 760px;
+    margin: 0 auto; /* o reset acima zera a margem e colava a coluna à esquerda no computador */
     padding: 48px 32px 72px;
 }
 
@@ -61,7 +62,7 @@ header {
 .micro {
     margin-bottom: 22px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
@@ -70,7 +71,7 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -90,7 +91,7 @@ header {
     gap: 16px;
     margin: 36px 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11.5px;
     letter-spacing: 0.1em;
 }
 
@@ -117,12 +118,16 @@ header {
     margin-bottom: 36px;
 }
 
-.panel {
-    padding: 22px;
+/* Sem fundo nem borda, recuo lateral só desalinhava os títulos da coluna. */
+.panel + .panel,
+.panel + .logbook-wrap {
+    margin-top: 36px;
 }
 
+.grid .panel { margin-top: 0; }
+
 .panel h2 {
-    font-size: 10px;
+    font-size: 11.5px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -132,7 +137,10 @@ header {
 }
 
 .badge {
-    padding: 5px 10px;
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 0 6px 8px 0;
+    border: 1px solid var(--border);
 }
 
 ul {
@@ -151,8 +159,7 @@ a:hover {
 }
 
 .arr {
-    color: var(--accent-dim);
-    margin-right: 7px;
+    color: var(--accent);
     transition: transform 0.2s;
     display: inline-block;
 }
@@ -174,6 +181,28 @@ footer {
     to   { opacity: 1; transform: translateY(0); }
 }
 
+.back-link {
+    display: inline-block;
+    padding: 6px 0;
+    margin-bottom: 26px;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+/* A seta fica fora do sublinhado, e cada linha tem altura de toque. */
+.links a {
+    display: inline-flex;
+    gap: 9px;
+    padding: 5px 0;
+    text-decoration: none;
+}
+
+.links a .txt {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* ── Logbook iframe ── */
 .logbook-wrap {
     border: 1px solid var(--border);
@@ -185,7 +214,7 @@ footer {
 .logbook-top {
     padding: 10px 16px;
     border-bottom: 1px solid var(--border);
-    font-size: 10px;
+    font-size: 11.5px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -195,8 +224,9 @@ footer {
 }
 
 .logbook-top a {
+    padding: 4px 0;
     color: var(--accent);
-    font-size: 10px;
+    font-size: 11.5px;
     opacity: 1; /* a 0,8 o âmbar caía para 4,0:1 */
     transition: opacity 0.15s;
 }
@@ -221,4 +251,9 @@ footer {
     }
 
     .logbook-wrap iframe { height: 360px; }
+
+    .grid { gap: 32px; }
+    .rule { margin: 30px 0; }
+    .bio { margin-bottom: 36px; }
+    header { margin-bottom: 36px; }
 }

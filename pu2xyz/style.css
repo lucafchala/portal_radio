@@ -1,10 +1,79 @@
-/* [ALTERE AQUI] Troque --accent pela cor que preferir.
-   Verde padrão (#7dff9c) já vem do style.css.
-   Exemplos: #c08030 (âmbar), #5fa8ff (azul), #ff7d9c (rosa) */
+/* [ALTERE AQUI] As cores da sua página. O /style.css do portal só tem o reset,
+   o foco do teclado e o "menos movimento": o visual inteiro está neste arquivo.
+   Exemplos de --accent: #c08030 (âmbar), #5fa8ff (azul), #ff7d9c (rosa) */
+:root {
+    --bg: #0b0f0c;
+    --panel: #101612;
+    --border: #2d3c32;
+    --text: #d6e0d5;
+    --accent: #7dff9c;
+    --muted: #8a968d;
+}
 
 body {
+    background: var(--bg);
+    color: var(--text);
     font-family: Consolas, Monaco, monospace;
     line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1, h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+h2 { font-size: 1.2rem; }
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.panel p { margin: 0; }
+
+.grid .panel { margin-bottom: 0; }
+
+.badge {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    margin: 0 8px 8px 0;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+li { margin-bottom: 8px; }
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+.panel li a {
+    display: inline-block;
+    padding: 3px 0;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 40px;
 }
 
 /* Hero — seção de cabeçalho com callsign em destaque */

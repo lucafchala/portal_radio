@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const WORKER_URL = "https://api-key-aprs-pu5oef.lfchala4.workers.dev/";
 
-    fetch(WORKER_URL)
+    // Sem limite, uma resposta que não chega deixava "Conectando..." para sempre.
+    fetch(WORKER_URL, { signal: AbortSignal.timeout(15000) })
         .then(res => {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
@@ -17,9 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
         .catch(err => {
             console.error("Erro APRS:", err);
             document.getElementById("aprs-loading").innerText =
-                "Erro ao buscar telemetria. Tente novamente mais tarde.";
+                "Não deu para buscar a posição agora. Recarregue a página ou veja o histórico no aprs.fi, no link abaixo.";
         });
 });
+
+// O sinal pode ter dias: "4440 min atrás" não dizia nada a ninguém.
+function haQuanto(min) {
+    if (min < 1)    return "agora";
+    if (min < 60)   return `há ${min} min`;
+    const h = Math.round(min / 60);
+    if (h < 48)     return `há ${h} h`;
+    return `há ${Math.round(min / 1440)} dias`;
+}
 
 function renderAPRSData(entry) {
     document.getElementById("aprs-loading").style.display = "none";
@@ -28,7 +38,7 @@ function renderAPRSData(entry) {
 
     const ts   = new Date(entry.lasttime * 1000);
     const diff = Math.round((Date.now() / 1000 - entry.lasttime) / 60);
-    const tsStr = ts.toLocaleString("pt-BR");
+    const tsStr = ts.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
     const lat = parseFloat(entry.lat);
     const lng = parseFloat(entry.lng);
@@ -36,7 +46,7 @@ function renderAPRSData(entry) {
     const speed = entry.speed != null && !isNaN(Number(entry.speed)) ? Number(entry.speed) : null;
 
     document.getElementById("aprs-time").innerText =
-        `${tsStr} (${diff} min atrás)`;
+        `${haQuanto(diff)} (${tsStr})`;
     document.getElementById("aprs-coords").innerText =
         `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
     document.getElementById("aprs-speed").innerText =
@@ -49,6 +59,8 @@ function renderAPRSData(entry) {
         entry.comment || "Sem comentário";
 
     // ── Mapa Leaflet ──
+    // Sem o Leaflet (unpkg fora do ar ou bloqueado), ficam os dados, sem um quadro vazio.
+    if (typeof L === "undefined") return;
     const mapEl = document.getElementById("aprs-map");
     mapEl.style.display = "block";
 
@@ -56,6 +68,7 @@ function renderAPRSData(entry) {
         center: [lat, lng],
         zoom: 13,
         zoomControl: true,
+        scrollWheelZoom: false, // a roda do mouse rola a página; o zoom fica no + e no −
         attributionControl: true
     });
 

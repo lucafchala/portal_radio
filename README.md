@@ -32,9 +32,9 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 |---|---|---|
 | `/` | Landing | Project intro, operator grid, "about" panels, links to GitHub & donations |
 | `/pu2xik/` | **Luca F. Chala — PU2XIK** | Bio, gear/interests, QRZ logbook iframe; uses the **shared** amber design system |
-| `/pu5oef/` | **Edivaldo Filho — PU5OEF** | **Live APRS** (Worker + Leaflet map), history, gear, logbook; cyan theme |
+| `/pu5oef/` | **Edivaldo Filho — PU5OEF** | **Live APRS** (Worker + Leaflet map; how long ago the last packet was heard; still shows the data when the map library does not load), history, gear, logbook; cyan theme |
 | `/pv2kgb/` | **Gustavo — PV2KGB** | Station photo, gear, bands & modes, links; blue theme |
-| `/pu2xyz/` | **Template** | Heavily‑commented example to copy for a new operator (`[ALTERE AQUI]` markers) |
+| `/pu2xyz/` | **Template** | Heavily‑commented example to copy for a new operator (`[ALTERE AQUI]` markers). Its whole look, colours included, is in its own `style.css`; it is not listed as an operator on `/` or on the 404 |
 | `/doacoes/` | **Donations** | PIX modal: account holder, QR image (`/pix-qr.jpg`), copyable random key. The button says "Copiado!" only when the copy worked; otherwise the key is left selected. Works from the keyboard (Enter opens, Esc closes) |
 | `/404.html` | Not found | Styled error card linking back to the portal and registered callsigns |
 
@@ -77,7 +77,7 @@ npx wrangler deploy
 ├── wrangler.jsonc        # Cloudflare config — name "portalradio", static assets from ".", nodejs_compat
 ├── index.html            # Landing page (operator grid, about, links)
 ├── index.css             # Landing styles — rust (#D97757) on #1F1E1B; Fraunces / Inter / JetBrains Mono
-├── style.css             # Global reset shared by all pages (box-sizing only)
+├── style.css             # Shared by all pages: box-sizing reset, keyboard focus ring (--accent), prefers-reduced-motion
 ├── 404.html              # Error page
 ├── fonts/                # Self-hosted fonts: fonts.css (@font-face) + .woff2 + OFL.txt
 ├── _headers              # CSP and security headers

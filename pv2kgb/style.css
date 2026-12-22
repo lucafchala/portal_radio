@@ -98,6 +98,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .topbar-back {
+    padding: 8px 0;
+    margin: -8px 0;
     color: var(--muted);
     font-size: 13px;
     transition: color 0.15s;
