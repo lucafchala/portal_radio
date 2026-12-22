@@ -38,23 +38,15 @@
 
     <main>
 
-    <!-- ── Métodos ── -->
-    <section>
-        <div class="section-label">Formas de pagamento</div>
-
-        <div class="methods-list">
-
-            <div class="method-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openPix()">
-                <div class="method-icon">PIX</div>
-                <div class="method-body">
-                    <div class="method-name">PIX</div>
-                    <div class="method-desc">Transferência instantânea · chave aleatória</div>
-                </div>
-                <span class="method-arrow">↗</span>
-            </div>
-
-            <!-- futuras formas de pagamento aqui -->
-
+    <!-- ── Pix ── -->
+    <section class="pix" aria-labelledby="pix-title">
+        <img src="/pix-qr.jpg" alt="QR Code do Pix" width="220" height="220">
+        <div class="pix-body">
+            <h2 id="pix-title">Pix</h2>
+            <p class="pix-titular">Titular: Luca F Chala</p>
+            <p class="pix-label">Chave aleatória</p>
+            <code class="pix-key">eb754dfc-2463-468c-8187-1a1c6f448937</code>
+            <button type="button" class="copy-btn" aria-live="polite">Copiar chave</button>
         </div>
     </section>
 
@@ -64,21 +56,6 @@
         radio.lucafchala.com · portal comunitário
     </footer>
 
-</div>
-
-<!-- Modal PIX -->
-<div id="pix-modal" class="modal-overlay" style="display:none">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pix-title">
-        <h2 id="pix-title">Pagamento via PIX</h2>
-        <div class="modal-titular">Titular · Luca F Chala</div>
-        <img src="/pix-qr.jpg" alt="QR Code PIX">
-        <div class="modal-label">Chave PIX (aleatória)</div>
-        <code class="pix-key">eb754dfc-2463-468c-8187-1a1c6f448937</code>
-        <div class="modal-actions">
-            <button class="copy-btn" aria-live="polite" onclick="copyPix()">Copiar chave</button>
-            <button class="close-btn" onclick="closePix()">Fechar</button>
-        </div>
-    </div>
 </div>
 
 <script src="script.js"></script>

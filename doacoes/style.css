@@ -140,85 +140,70 @@ a:hover { text-decoration: none; }
     margin: 0;
 }
 
-/* ── Method list ── */
-.section-label {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-}
-
-.methods-list {
+/* ── Pix ── */
+.pix {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 28px;
     animation: rise 0.7s 0.1s cubic-bezier(0.16,1,0.3,1) both;
 }
 
-.method-card {
-    background: var(--surface);
+.pix img {
+    width: 220px;
+    height: 220px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff;
+    padding: 10px;
+}
+
+.pix-body { flex: 1; min-width: 0; }
+
+.pix h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.pix-titular { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.pix-label { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+
+.pix-key {
+    display: block;
+    background: var(--bg-2);
     border: 1px solid var(--border);
-    padding: 22px 24px;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    border-radius: 14px;
-    position: relative;
-}
-
-.method-card:hover {
-    border-color: var(--accent);
-    background: var(--surface-2);
-    transform: translateY(-2px);
-}
-
-.method-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    border: 1px solid rgba(217, 119, 87, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #E8927A; /* o --accent sobre o fundo do ícone dava 4,0:1 */
+    color: #E8927A;
+    padding: 12px;
     font-family: "JetBrains Mono", monospace;
     font-size: 13px;
+    overflow-wrap: anywhere;
+    margin: 0 0 14px;
+    border-radius: 8px;
+}
+
+/* Mesmo tom do botão da página inicial: branco sobre o --accent dava 3,1:1. */
+.copy-btn {
+    width: 100%;
+    min-height: 44px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
     font-weight: 500;
-    flex-shrink: 0;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 999px;
+    background: #B4532F;
+    border: 1px solid #B4532F;
+    color: #fff;
+    transition: background 0.18s, border-color 0.18s;
 }
 
-.method-body { flex: 1; }
-
-.method-name {
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
-}
-
-.method-desc {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.method-arrow {
-    color: var(--muted);
-    font-size: 16px;
-    transition: color 0.2s, transform 0.2s;
-}
-
-.method-card:hover .method-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-}
+.copy-btn:hover { background: #A84E2E; border-color: #A84E2E; }
 
 /* ── Footer ── */
 footer {
@@ -228,137 +213,6 @@ footer {
     text-align: center;
     font-size: 13px;
     color: var(--muted);
-}
-
-/* ── Modal ── */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 10, 8, 0.8);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: flex;
-    z-index: 100;
-    padding: 20px;
-    /* Celular deitado: a caixa é mais alta que a tela, e sem rolar não dava para
-       chegar nos botões. O centro vem do margin:auto da caixa, que não corta o topo. */
-    overflow-y: auto;
-    animation: fadeIn 0.2s ease-out both;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.modal-box {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    padding: 32px;
-    max-width: 420px;
-    width: 100%;
-    margin: auto;
-    border-radius: 20px;
-    text-align: center;
-    animation: pop 0.25s cubic-bezier(0.16,1,0.3,1) both;
-    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
-}
-
-@keyframes pop {
-    from { opacity: 0; transform: translateY(12px) scale(0.98); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.modal-box h2 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 28px;
-    font-weight: 300;
-    color: var(--text);
-    margin: 0 0 4px;
-    letter-spacing: -0.015em;
-}
-
-.modal-titular {
-    font-size: 12px;
-    color: var(--muted);
-    margin: 4px 0 20px;
-    letter-spacing: 0.04em;
-}
-
-.modal-box img {
-    width: 220px;
-    height: 220px;
-    display: block;
-    margin: 0 auto 20px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--bg-2);
-    padding: 10px;
-}
-
-.modal-label {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-    text-align: left;
-}
-
-.pix-key {
-    display: block;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    color: var(--accent);
-    padding: 12px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    word-break: break-all;
-    margin: 0 0 20px;
-    text-align: left;
-    border-radius: 8px;
-    letter-spacing: 0.02em;
-}
-
-.modal-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-}
-
-.copy-btn,
-.close-btn {
-    flex: 1;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 12px 18px;
-    cursor: pointer;
-    transition: all 0.18s;
-    border-radius: 999px;
-}
-
-/* Mesmo tom do botão da página inicial: branco sobre o --accent dava 3,1:1. */
-.copy-btn {
-    background: #B4532F;
-    border: 1px solid #B4532F;
-    color: #fff;
-}
-
-.copy-btn:hover {
-    background: #A84E2E;
-    border-color: #A84E2E;
-}
-
-.close-btn {
-    background: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-}
-
-.close-btn:hover {
-    border-color: var(--text);
-    background: var(--surface-2);
 }
 
 /* ── Animations ── */
@@ -371,10 +225,6 @@ footer {
 @media (max-width: 640px) {
     .container { padding: 0 22px 60px; }
     .hero { padding: 56px 0 40px; margin-bottom: 40px; }
-    .method-card { padding: 18px 20px; gap: 14px; }
-    .method-icon { width: 38px; height: 38px; font-size: 12px; }
-    .modal-box { padding: 24px; border-radius: 16px; }
-    .modal-box h2 { font-size: 24px; }
-    .copy-btn, .close-btn { padding: 12px 10px; }
-    .modal-box img { width: 180px; height: 180px; }
+    .pix { flex-direction: column; align-items: stretch; padding: 22px; gap: 22px; }
+    .pix img { align-self: center; }
 }
