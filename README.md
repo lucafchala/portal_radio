@@ -35,7 +35,7 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 | `/pu5oef/` | **Edivaldo Filho — PU5OEF** | **Live APRS** (Worker + Leaflet map; how long ago the last packet was heard; still shows the data when the map library does not load), history, gear, logbook; cyan theme |
 | `/pv2kgb/` | **Gustavo — PV2KGB** | Station photo, gear, bands & modes, links; blue theme |
 | `/pu2xyz/` | **Template** | Heavily‑commented example to copy for a new operator (`[ALTERE AQUI]` markers). Its whole look, colours included, is in its own `style.css`; it is not listed as an operator on `/` or on the 404 |
-| `/doacoes/` | **Donations** | PIX modal: account holder, QR image (`/pix-qr.jpg`), copyable random key. The button says "Copiado!" only when the copy worked; otherwise the key is left selected. Works from the keyboard (Enter opens, Esc closes) |
+| `/doacoes/` | **Donations** | PIX right on the page: QR image (`/pix-qr.jpg`), account holder, copyable random key. The button says "Copiado!" only when the copy worked; otherwise the key is left selected |
 | `/404.html` | Not found | Styled error card linking back to the portal and registered callsigns |
 
 ---
@@ -84,7 +84,7 @@ npx wrangler deploy
 ├── robots.txt, sitemap.xml, favicon.svg
 ├── .well-known/security.txt  # renew with lucafchala.com, proof and status
 ├── pix-qr.jpg            # PIX payment QR image (used by /doacoes/)
-├── doacoes/              # Donations: index.html + style.css + script.js (PIX modal, copy-to-clipboard)
+├── doacoes/              # Donations: index.html + style.css + script.js (copy-to-clipboard)
 ├── pu2xik/               # PU2XIK profile (+ style.css) — shared amber design system
 ├── pu5oef/               # PU5OEF profile (+ style.css, script.js, og-image.png) — live APRS + Leaflet map
 ├── pv2kgb/               # PV2KGB profile (+ style.css, station.jpg) — blue theme
