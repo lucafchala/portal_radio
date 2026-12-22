@@ -73,6 +73,9 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-width: 40px;
+    padding: 10px 0;
+    margin: -10px 0;
 }
 
 .topbar-brand-mark {
@@ -100,6 +103,8 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     text-decoration: none;
     transition: color 0.15s;
     font-size: 13.5px;
+    padding: 10px 0; /* alvo de toque; a altura da barra não muda */
+    margin: -10px 0;
 }
 
 .topbar-nav a:hover { color: var(--text); }
@@ -282,7 +287,8 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     font-size: 18px;
     font-weight: 500;
     color: var(--text);
-    margin-bottom: 6px;
+    display: block; /* em linha, o nome do operador quebrava no meio ("São / Paulo BR") */
+    margin-bottom: 4px;
     letter-spacing: 0.02em;
     transition: color 0.15s;
 }
@@ -298,7 +304,7 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     position: absolute;
     top: 22px;
     right: 22px;
-    color: var(--border-strong);
+    color: var(--muted);
     transition: color 0.2s, transform 0.2s;
     font-size: 13px;
 }
@@ -361,6 +367,7 @@ h1, h2, h3 { color: var(--text); margin: 0; }
 .panel li:last-child { border-bottom: none; padding-bottom: 0; }
 
 .panel li span:first-child { color: var(--muted); }
+.panel li a { padding: 11px 0; margin: -11px 0; }
 
 .panel a {
     color: var(--text);
@@ -389,6 +396,10 @@ footer {
     margin-top: 24px;
     padding-top: 32px;
     border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
     text-align: center;
     color: var(--muted);
     font-size: 13px;
