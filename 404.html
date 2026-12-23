@@ -100,6 +100,8 @@
             border-color: #A84E2E;
         }
 
+        .btn[hidden] { display: none; }
+
         .btn-ghost {
             background: transparent;
             color: var(--muted);
@@ -185,7 +187,7 @@
                     </svg>
                     Ver todos os operadores
                 </a>
-                <a href="javascript:history.back()" class="btn btn-ghost">Voltar</a>
+                <a href="/" class="btn btn-ghost" id="voltar" hidden>Voltar</a>
             </div>
 
             <hr class="error-divider">
@@ -201,6 +203,7 @@
 
 </div>
 
+  <script src="/404.js"></script>
   <!-- Aviso de lançamento de álbum do fotos: só desenha algo com um álbum lançado em destaque. Ver o README. -->
   <script src="https://fotos.lucafchala.com/destaque.js" async></script>
 </body>

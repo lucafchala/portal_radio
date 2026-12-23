@@ -2,7 +2,7 @@
 
 > A community portal for amateur radio — a shared landing page plus one themed profile per operator (callsigns PU2XIK, PU5OEF, PV2KGB…), with live APRS tracking, embedded QRZ logbooks, and a PIX donations page.
 
-**Live:** [radio.lucafchala.com](https://radio.lucafchala.com) · **Stack:** static HTML/CSS/JS served on Cloudflare via `wrangler.jsonc` · **Build step:** none
+**Live:** [radio.lucafchala.com](https://radio.lucafchala.com) · **Stack:** static HTML/CSS/JS served on Cloudflare Pages · **Build step:** none
 
 Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.com#the-ecosystem). The `pu2xik` profile uses the shared design system; the rest are intentionally themed per operator (see [Design](#design)).
 
@@ -12,14 +12,14 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 
 **One sentence:** `radio.lucafchala.com` is a no‑framework static site where each amateur‑radio operator gets a self‑contained, individually‑styled profile page under `/‹callsign›/`, tied together by a shared landing page and a donations page.
 
-**In a paragraph:** The portal centers on people. The landing page (`index.html`) introduces the project and links to operator cards; each operator lives at `/‹callsign›/index.html` with its own `style.css` and its own visual identity. Some profiles are richer than others: PU5OEF pulls **live APRS telemetry** through a separate Cloudflare Worker and plots it on a Leaflet/OpenStreetMap map; every profile embeds that operator's QRZ logbook in an iframe. A `/doacoes/` page lets visitors support the portal via Brazilian **PIX**. There is no backend in this repo, no database, and no build — just files served at the edge.
+**In a paragraph:** The portal centers on people. The landing page (`index.html`) introduces the project and links to operator cards; each operator lives at `/‹callsign›/index.html` with its own `style.css` and its own visual identity. Some profiles are richer than others: PU5OEF pulls **live APRS telemetry** through a separate Cloudflare Worker and plots it on a Leaflet/OpenStreetMap map; most profiles embed that operator's QRZ logbook in an iframe. A `/doacoes/` page lets visitors support the portal via Brazilian **PIX**. There is no backend in this repo, no database, and no build — just files served at the edge.
 
 ---
 
 ## Architecture
 
-- **Host:** Cloudflare, configured by `wrangler.jsonc` to serve the repository root as **static assets** (`"assets": { "directory": "." }`), with `nodejs_compat` and observability enabled. A push to `main` triggers an automatic deploy.
-- **Pages:** the landing page, four operator profiles, a donations page, and a custom `404` — all plain static HTML/CSS/(small)JS.
+- **Host:** Cloudflare Pages, serving the repository root as it is (so files like this README are public there too, as they already are on GitHub). A push to `main` triggers an automatic deploy. `wrangler.jsonc` is left over from a Workers experiment: Pages ignores it, and `npx wrangler deploy` would create a **separate** Worker instead of updating the site.
+- **Pages:** the landing page, three operator profiles and the template for new ones, a donations page, and a custom `404` — all plain static HTML/CSS/(small)JS.
 - **Live APRS (PU5OEF only):** `pu5oef/script.js` fetches from a **separate** Cloudflare Worker (`https://api-key-aprs-pu5oef.lfchala4.workers.dev/`) that proxies [aprs.fi](https://aprs.fi); the page renders last position/speed/altitude and a Leaflet map. That Worker is **not** part of this repo.
 - **Third‑party embeds:** QRZ logbooks via `logbook.qrz.com/lbstat/‹CALLSIGN›/` iframes; Leaflet + OSM tiles on the PU5OEF map.
 - **No environment variables or secrets** live in this repo. The PIX key on the donations page is a public random‑key UUID.
@@ -44,7 +44,6 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 
 - A text editor and `git`.
 - (Optional) a static server for local preview — `npx serve`, `python3 -m http.server`, or Live Server. Serve from the repo root so absolute paths (`/pix-qr.jpg`, `/style.css`) resolve.
-- (Optional, for `wrangler deploy`) **Node.js** + **[Wrangler](https://developers.cloudflare.com/workers/wrangler/)**.
 
 No accounts, env vars, or secrets are required to run the site.
 
@@ -57,8 +56,6 @@ python3 -m http.server 8000        # preview at http://localhost:8000
 
 # deploy: push to main (Cloudflare deploys automatically)
 git push origin main
-# or deploy directly with the committed config:
-npx wrangler deploy
 ```
 
 ### Add an operator
@@ -66,7 +63,8 @@ npx wrangler deploy
 1. Create a folder `‹callsign›/` with an `index.html` (copy `pu2xyz/` — the template — or `pu5oef/`, the most complete).
 2. Add a `‹callsign›/style.css` defining that operator's palette (each profile sets its own CSS variables).
 3. Replace the `[ALTERE AQUI]` placeholders (meta tags, name, callsign, bio, gear, links).
-4. Add a card for them on the landing page, commit, and push.
+4. Add a card for them on the landing page and update its "N operadores" counter.
+5. Add the page to `sitemap.xml` and to the list in `404.html`, commit, and push.
 
 ---
 
@@ -74,11 +72,11 @@ npx wrangler deploy
 
 ```
 .
-├── wrangler.jsonc        # Cloudflare config — name "portalradio", static assets from ".", nodejs_compat
+├── wrangler.jsonc        # Unused by Cloudflare Pages (see Architecture)
 ├── index.html            # Landing page (operator grid, about, links)
 ├── index.css             # Landing styles — rust (#D97757) on #1F1E1B; Fraunces / Inter / JetBrains Mono
 ├── style.css             # Shared by all pages: box-sizing reset, keyboard focus ring (--accent), prefers-reduced-motion
-├── 404.html              # Error page
+├── 404.html, 404.js      # Error page and its "Voltar" button
 ├── fonts/                # Self-hosted fonts: fonts.css (@font-face) + .woff2 + OFL.txt
 ├── _headers              # CSP and security headers
 ├── robots.txt, sitemap.xml, favicon.svg
@@ -104,9 +102,15 @@ This portal is **per‑operator themed** — each profile carries its own palett
 | `/pu5oef/` | `#060810` | `#00E5FF` (cyan) | Cormorant Garamond + JetBrains Mono |
 | `/pv2kgb/` | `#06080F` | `#4F9EFF` (blue) | Fraunces + Inter + JetBrains Mono |
 
-All fonts are **self‑hosted** in `/fonts/` (`fonts.css` + latin‑subset variable `.woff2`, SIL OFL in `fonts/OFL.txt`); every page imports `/fonts/fonts.css` and nothing is loaded from Google. The CSP in `_headers` therefore has `font-src 'self'`, and `frame-src https://logbook.qrz.com` lets the QRZ logbook iframes load. A new operator page should use the same `@import url('/fonts/fonts.css');`.
+All fonts are **self‑hosted** in `/fonts/` (`fonts.css` + latin‑subset variable `.woff2`, SIL OFL in `fonts/OFL.txt`); every page imports `/fonts/fonts.css` and nothing is loaded from Google. The CSP in `_headers` therefore has `font-src 'self'`, no `'unsafe-inline'` in `script-src` (put JavaScript in a file, no `on*=` nor `javascript:` links), and `frame-src https://logbook.qrz.com` lets the QRZ logbook iframes load. A new operator page should use the same `@import url('/fonts/fonts.css');`.
 
 Only **`/pu2xik/`** follows a look from the [hub's design system](https://github.com/lucafchala/lucafchala.com#design-system): the homepage's (amber on near‑black, Cormorant + JetBrains Mono). The other subdomains use the ecosystem look (Inter, gold). The new‑operator template (`pu2xyz`) exposes `--accent` so each operator can pick their own color.
+
+---
+
+## Monitoring
+
+status.lucafchala.com checks that the landing page contains the word `Radio`; keep it there.
 
 ---
 
