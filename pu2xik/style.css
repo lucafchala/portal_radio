@@ -166,9 +166,11 @@ footer {
     font-size: 11px;
 }
 
+/* Só a posição: partindo de opacity 0, um celular lento mostra a página vazia
+   depois de ela já ter chegado. */
 @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from { transform: translateY(18px); }
+    to   { transform: translateY(0); }
 }
 
 .back-link {
