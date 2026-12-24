@@ -31,7 +31,7 @@ Part of the [lucafchala.com ecosystem](https://github.com/lucafchala/lucafchala.
 | Path | Operator / page | Highlights |
 |---|---|---|
 | `/` | Landing | Project intro, operator grid, "about" panels, links to GitHub & donations |
-| `/pu2xik/` | **Luca F. Chala — PU2XIK** | Bio, gear/interests, QRZ logbook iframe; uses the **shared** amber design system |
+| `/pu2xik/` | **Luca Ferriani Chala — PU2XIK** | Bio, gear/interests, QRZ logbook iframe; uses the **shared** amber design system |
 | `/pu5oef/` | **Edivaldo Filho — PU5OEF** | **Live APRS** (Worker + Leaflet map; how long ago the last packet was heard; still shows the data when the map library does not load), history, gear, logbook; cyan theme |
 | `/pv2kgb/` | **Gustavo — PV2KGB** | Station photo, gear, bands & modes, links; blue theme |
 | `/pu2xyz/` | **Template** | Heavily‑commented example to copy for a new operator (`[ALTERE AQUI]` markers). Its whole look, colours included, is in its own `style.css`; it is not listed as an operator on `/` or on the 404 |
@@ -111,6 +111,12 @@ Only **`/pu2xik/`** follows a look from the [hub's design system](https://github
 ## Monitoring
 
 status.lucafchala.com checks that the landing page contains the word `Radio`; keep it there.
+
+## Search
+
+- `/` and `/pu2xik/` describe Luca in JSON-LD with the same `@id` as the homepage (`https://lucafchala.com/#person`), so a search engine joins the callsign, the name and the other sites into one person. Don't change it here alone.
+- His full name is visible text on both (operator card, bio, footer), and the footers link to lucafchala.com and to the [privacy notice](https://lucafchala.com/privacidade/).
+- Bump `lastmod` in `sitemap.xml` when a page changes.
 
 ---
 
