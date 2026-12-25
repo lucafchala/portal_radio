@@ -63,6 +63,20 @@ jobs:
           sys.exit(bool(bad))
           PY
 
+      # The Worker is outside this repo: renaming the account's workers.dev subdomain took its address
+      # away and only the PU5OEF page noticed. The monthly run asks it for real; a push does not
+      # depend on aprs.fi being up.
+      - name: The APRS Worker is in the CSP, and still answers (monthly run)
+        run: |
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' pu5oef/script.js | head -1)
+          [ -n "$url" ] || { echo "pu5oef/script.js no longer names the APRS Worker"; exit 1; }
+          grep -oE 'connect-src [^;]*' _headers | grep -qF "$url" || { echo "$url is not in connect-src (_headers): the browser would block it"; exit 1; }
+          echo "$url is in connect-src."
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            curl -fsS --max-time 30 --retry 3 --retry-all-errors "$url/" | grep -q '"result":"ok"' || { echo "The APRS Worker did not answer: is its address still right?"; exit 1; }
+            echo "It answers."
+          fi
+
       # The CSP allows only the exact unpkg files: a new Leaflet version in the page alone would leave the map out, with no error in the repo.
       - name: Every script and stylesheet from another site is in the CSP
         run: |

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const WORKER_URL = "https://api-key-aprs-pu5oef.lfchala4.workers.dev/";
+    const WORKER_URL = "https://api-key-aprs-pu5oef.lucafchala.workers.dev/";
 
     // Sem limite, uma resposta que não chega deixava "Conectando..." para sempre.
     fetch(WORKER_URL, { signal: AbortSignal.timeout(15000) })
