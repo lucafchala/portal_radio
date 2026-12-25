@@ -291,7 +291,8 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     transition: color 0.15s;
 }
 
-.op-card:hover .op-callsign { color: var(--accent); }
+/* Um tom acima do --accent: no hover o cartão clareia, e o --accent caía para 4,1:1. */
+.op-card:hover .op-callsign { color: #E08A6D; }
 
 .op-name {
     font-size: 13px;
