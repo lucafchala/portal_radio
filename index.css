@@ -200,6 +200,8 @@ h1, h2, h3 { color: var(--text); margin: 0; }
     background: #A84E2E;
     text-decoration: none;
 }
+/* O alto contraste do Windows apaga o fundo: sem borda, o botão vira texto solto. */
+@media (forced-colors: active) { .btn-primary { border: 1px solid; } }
 
 .btn-secondary {
     display: inline-flex;
