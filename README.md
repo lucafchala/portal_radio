@@ -102,7 +102,7 @@ This portal is **per‑operator themed** — each profile carries its own palett
 | `/pu5oef/` | `#060810` | `#00E5FF` (cyan) | Cormorant Garamond + JetBrains Mono |
 | `/pv2kgb/` | `#06080F` | `#4F9EFF` (blue) | Fraunces + Inter + JetBrains Mono |
 
-All fonts are **self‑hosted** in `/fonts/` (`fonts.css` + latin‑subset variable `.woff2`, SIL OFL in `fonts/OFL.txt`); every page imports `/fonts/fonts.css` and nothing is loaded from Google. The CSP in `_headers` therefore has `font-src 'self'`, no `'unsafe-inline'` in `script-src` (put JavaScript in a file, no `on*=` nor `javascript:` links), and `frame-src https://logbook.qrz.com` lets the QRZ logbook iframes load. A new operator page should use the same `@import url('/fonts/fonts.css');`.
+All fonts are **self‑hosted** in `/fonts/` (`fonts.css` + latin‑subset variable `.woff2`, SIL OFL in `fonts/OFL.txt`); every page that uses them loads `/fonts/fonts.css` and nothing is loaded from Google. The CSP in `_headers` therefore has `font-src 'self'`, no `'unsafe-inline'` in `script-src` (put JavaScript in a file, no `on*=` nor `javascript:` links), and `frame-src https://logbook.qrz.com` lets the QRZ logbook iframes load. A new operator page should put the same `<link rel="stylesheet" href="/fonts/fonts.css">` in its `<head>`, before its own stylesheet, and never an `@import` inside a stylesheet: the browser only finds the import after it has downloaded the first file, and on a slow phone the page took about 200 ms longer to appear.
 
 Only **`/pu2xik/`** follows a look from the [hub's design system](https://github.com/lucafchala/lucafchala.com#design-system): the homepage's (amber on near‑black, Cormorant + JetBrains Mono). The other subdomains use the ecosystem look (Inter, gold). The new‑operator template (`pu2xyz`) exposes `--accent` so each operator can pick their own color.
 
@@ -145,7 +145,7 @@ Toda página (`index.html`, `404.html`, `doacoes/` e as de cada operador) carreg
 - A faixa vive num shadow root fechado, então o CSS desta página não a afeta e ela não afeta a página. É montada sem `innerHTML` e sem cookie.
 - O × esconde a faixa por 3 dias naquele aparelho (`localStorage`).
 - Se o fotos estiver fora do ar, nada aparece e a página segue normal.
-- **O `fetchpriority="high"` fica:** com ele a faixa já está no primeiro desenho da página; sem ele, num celular lento, chega logo depois e empurra tudo 44 px para baixo.
+- **O `fetchpriority="high"` fica:** com ele a faixa é pedida junto com as folhas de estilo e aparece no primeiro desenho da página ou logo depois dele. Num celular lento, na página inicial, ela ainda entra uns 15 ms depois e empurra o resto 44 px para baixo (CLS 0,05; o limite do Google é 0,1). Sem ele, o empurrão vem bem mais tarde.
 - **CSP (`_headers`):** `https://fotos.lucafchala.com` está só em `script-src`.
 - Para tirar: apague a linha do script e tire `https://fotos.lucafchala.com` da CSP.
 - O quadro de todos os sites (quais usam este script e quais usam a versão posta pelo servidor) está no `docs/ALBUM.md` do fotos, "Aviso nos outros sites".

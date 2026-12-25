@@ -41,6 +41,13 @@ jobs:
           [ "$left" -ge 30 ] || { echo "Renew .well-known/security.txt here, in lucafchala.com, proof and status (same Expires)"; exit 1; }
           [ "$left" -le 366 ] || { echo "Expires is more than a year out (RFC 9116 recommends less)"; exit 1; }
 
+      # An @import is only found after its stylesheet has arrived: the first paint waits for one more
+      # round trip (about 200 ms on a slow phone) and nothing looks broken. Use a <link> in the <head>.
+      - name: No @import between stylesheets
+        run: |
+          if grep -rn "@import" --include='*.css' --include='*.html' .; then echo "Load it with <link rel=stylesheet> in the page instead"; exit 1; fi
+          echo "No @import."
+
       # script-src has no 'unsafe-inline': an inline script or handler would silently stop working.
       - name: No inline scripts
         run: |
