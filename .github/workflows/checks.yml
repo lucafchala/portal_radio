@@ -62,3 +62,20 @@ jobs:
           print('\n'.join(bad) or 'No inline scripts or handlers.')
           sys.exit(bool(bad))
           PY
+
+      # The CSP allows only the exact unpkg files: a new Leaflet version in the page alone would leave the map out, with no error in the repo.
+      - name: Every script and stylesheet from another site is in the CSP
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          csp = re.search(r'Content-Security-Policy: (.+)', open('_headers', encoding='utf-8').read())[1]
+          allowed = {d.split()[0]: d.split()[1:] for d in csp.split(';')}
+          bad = []
+          for f in glob.glob('**/*.html', recursive=True):
+              html = re.sub(r'<!--.*?-->', '', open(f, encoding='utf-8').read(), flags=re.S)
+              for rule, tag in (('script-src', r'<script\b[^>]*\ssrc="(https?:[^"]+)"'), ('style-src', r'<link\b[^>]*rel="stylesheet"[^>]*href="(https?:[^"]+)"')):
+                  for url in re.findall(tag, html):
+                      if url not in allowed[rule] and '/'.join(url.split('/')[:3]) not in allowed[rule]: bad.append(f'{f}: {url} is not in {rule}')
+          print('\n'.join(bad) or 'All of them are.')
+          sys.exit(bool(bad))
+          PY
