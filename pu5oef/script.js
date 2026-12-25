@@ -37,8 +37,7 @@ function renderAPRSData(entry) {
     document.getElementById("aprs-data").style.display   = "grid";
     document.getElementById("aprs-led").classList.add("active");
 
-    const ts   = new Date(entry.lasttime * 1000);
-    const diff = Math.round((Date.now() / 1000 - entry.lasttime) / 60);
+    const ts    = new Date(entry.lasttime * 1000);
     const tsStr = ts.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
     const lat = parseFloat(entry.lat);
@@ -46,8 +45,15 @@ function renderAPRSData(entry) {
     // APRS data comes from over-the-air packets — coerce before HTML interpolation
     const speed = entry.speed != null && !isNaN(Number(entry.speed)) ? Number(entry.speed) : null;
 
-    document.getElementById("aprs-time").innerText =
-        `${haQuanto(diff)} (${tsStr})`;
+    // "há 5 min" numa página aberta desde ontem seria mentira: a conta é refeita
+    // a cada minuto e quando a aba volta à tela.
+    const mostraHora = () => {
+        const diff = Math.round((Date.now() / 1000 - entry.lasttime) / 60);
+        document.getElementById("aprs-time").innerText = `${haQuanto(diff)} (${tsStr})`;
+    };
+    mostraHora();
+    setInterval(mostraHora, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) mostraHora(); });
     document.getElementById("aprs-coords").innerText =
         `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
     document.getElementById("aprs-speed").innerText =
