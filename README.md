@@ -145,7 +145,7 @@ Toda página (`index.html`, `404.html`, `doacoes/` e as de cada operador) carreg
 - A faixa vive num shadow root fechado, então o CSS desta página não a afeta e ela não afeta a página. É montada sem `innerHTML` e sem cookie.
 - O × esconde a faixa por 3 dias naquele aparelho (`localStorage`).
 - Se o fotos estiver fora do ar, nada aparece e a página segue normal.
-- **O `fetchpriority="high"` fica:** com ele a faixa é pedida junto com as folhas de estilo e aparece no primeiro desenho da página ou logo depois dele. Num celular lento, na página inicial, ela ainda entra uns 15 ms depois e empurra o resto 44 px para baixo (CLS 0,05; o limite do Google é 0,1). Sem ele, o empurrão vem bem mais tarde.
+- **O `fetchpriority="high"` é o mesmo dos outros sites, mas aqui não evita o empurrão:** estas páginas aparecem sem esperar por nenhum script delas, então a faixa entra logo depois do primeiro desenho e empurra o resto 44 px para baixo. Medido em 24/12/2026 num celular lento simulado: uns 15 ms depois, CLS de 0,05 a 0,07 conforme a página (o limite do Google é 0,1), igual com e sem o atributo. No lucafchala.com, no url e no paste, que esperam os próprios scripts, ela já sai no primeiro desenho.
 - **CSP (`_headers`):** `https://fotos.lucafchala.com` está só em `script-src`.
 - Para tirar: apague a linha do script e tire `https://fotos.lucafchala.com` da CSP.
 - O quadro de todos os sites (quais usam este script e quais usam a versão posta pelo servidor) está no `docs/ALBUM.md` do fotos, "Aviso nos outros sites".
