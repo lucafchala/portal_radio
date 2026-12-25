@@ -98,7 +98,9 @@ function renderAPRSData(entry) {
         popupAnchor: [0, -10]
     });
 
-    L.marker([lat, lng], { icon })
+    // `title` dá nome ao marcador: o Leaflet faz dele um botão, e o ponto é um
+    // <div> sem texto, que o leitor de tela anunciava só como "botão".
+    L.marker([lat, lng], { icon, title: "PU5OEF-1: última posição" })
         .addTo(map)
         .bindPopup(`
             <strong style="color:#7dff9c;font-size:13px;">PU5OEF-1</strong><br>
