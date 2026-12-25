@@ -2,7 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const WORKER_URL = "https://api-key-aprs-pu5oef.lucafchala.workers.dev/";
 
     // Sem limite, uma resposta que não chega deixava "Conectando..." para sempre.
-    fetch(WORKER_URL, { signal: AbortSignal.timeout(15000) })
+    // O `?.` é pelo iOS 15, que não tem AbortSignal.timeout: sem ele o script parava aqui, na mesma frase.
+    fetch(WORKER_URL, { signal: AbortSignal.timeout?.(15000) })
         .then(res => {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
